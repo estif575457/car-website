@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VOLTERRA Motors — Electric, Evolved</title>
+  <meta name="description" content="VOLTERRA Motors — premium electric vehicles with range, performance and design.">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0d10;
+      --surface: rgba(255,255,255,.06);
+      --text: #e7edf4;
+      --muted:#b3c0cf;
+      --primary:#5be49b;
+      --primary-2:#2cd4ff;
+      --accent:#b187ff;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --card: rgba(255,255,255,.08);
+      --glass: rgba(255,255,255,.07);
+      --border: 1px solid rgba(255,255,255,.14);
+      --blur: blur(10px);
+    }
+    .light {
+      --bg:#f5f7fb;
+      --surface: rgba(0,0,0,.04);
+      --text:#0b1020;
+      --muted:#425066;
+      --primary:#2060ff;
+      --primary-2:#10b981;
+      --accent:#7c3aed;
+      --card: rgba(255,255,255,1);
+      --glass: rgba(255,255,255,.9);
+      --border: 1px solid rgba(0,0,0,.08);
+      --shadow: 0 8px 24px rgba(16,24,40,.15);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(91,228,155,.15), transparent 60%),
+                  radial-gradient(900px 500px at -10% 10%, rgba(44,212,255,.12), transparent 50%),
+                  linear-gradient(180deg, #090b10 0%, var(--bg) 100%);
+      overflow-x:hidden;
+      scroll-behavior:smooth;
+    }
+    a{color:inherit;text-decoration:none}
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:40;
+      backdrop-filter: saturate(180%) blur(12px);
+      background:linear-gradient(180deg, var(--glass), transparent);
+      border-bottom:var(--border);
+    }
+    .nav-inner{
+      max-width:1200px; margin:auto; padding:10px 20px; display:flex; align-items:center; gap:18px;
+    }
+    .logo{
+      display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.6px;
+    }
+    .logo-badge{
+      width:34px; height:34px; display:grid; place-items:center; border-radius:10px;
+      background: conic-gradient(from 210deg, var(--primary), var(--primary-2), var(--accent), var(--primary));
+      box-shadow: var(--shadow);
+      color:#0b0d10; font-family:Orbitron, sans-serif; font-weight:700; font-size:18px;
+    }
+    .nav-links{margin-left:auto; display:flex; gap:20px; align-items:center;}
+    .nav-links a{padding:10px 12px; border-radius:10px; transition:.2s background}
+    .nav-links a:hover{background:var(--surface)}
+    .btn{
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:#0b0d10; border:none; padding:12px 16px; border-radius:12px; font-weight:700; cursor:pointer;
+      box-shadow:0 10px 24px rgba(44,212,255,.25);
+    }
+    .btn.secondary{
+      background:transparent; color:var(--text); border:var(--border);
+      box-shadow:none;
+    }
+    .theme-toggle{
+      display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:10px; border:var(--border); cursor:pointer; background:var(--surface);
+    }
+
+    /* HERO */
+    .hero{
+      position:relative; isolation:isolate;
+      max-width:1200px; margin: 40px auto; padding:60px 20px 80px;
+      display:grid; grid-template-columns: 1.1fr .9fr; gap:30px; align-items:center;
+    }
+    .hero h1{
+      font-family:Orbitron, sans-serif; font-size: clamp(36px, 6vw, 64px); line-height:1.05; margin:.2em 0 .4em;
+      letter-spacing:.5px;
+      background: linear-gradient(90deg, #fff, #cfe7ff 40%, #d5ffd8 60%, #fff);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .hero .kicker{
+      display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; border:var(--border);
+      background:var(--surface); color:var(--muted); font-weight:600; font-size:13px;
+    }
+    .hero p{color:var(--muted); font-size:18px}
+    .actions{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+    .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:28px}
+    .stat{
+      border:var(--border); background:var(--surface); border-radius:14px; padding:14px; text-align:center;
+    }
+    .stat b{font-size:22px}
+    .stat span{display:block; color:var(--muted); font-size:12px}
+
+    .hero-img{
+      position:relative; border-radius:18px; overflow:hidden; border:var(--border);
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,0));
+      box-shadow:var(--shadow);
+    }
+    .hero-img .car{
+      width:100%; aspect-ratio: 16/10; object-fit:cover; display:block;
+      filter:saturate(1.05) contrast(1.03);
+      transform: scale(1.02);
+    }
+    .hero-img::after{
+      content:""; position:absolute; inset:auto -10% -15% -10%;
+      height:40%; background: radial-gradient(50% 120% at 50% 40%, rgba(91,228,155,.35), transparent 60%);
+      filter: blur(40px); z-index:-1;
+    }
+    .chips{
+      position:absolute; top:12px; right:12px; display:flex; flex-wrap:wrap; gap:8px;
+    }
+    .chip{
+      padding:8px 10px; border-radius:999px; background:rgba(0,0,0,.45); border:1px solid rgba(255,255,255,.2);
+      font-size:12px; backdrop-filter: blur(6px);
+    }
+
+    /* SECTION */
+    section{max-width:1200px; margin:0 auto; padding:70px 20px}
+    .section-title{
+      display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:20px;
+    }
+    h2{font-family:Orbitron, sans-serif; font-size: clamp(26px, 4.5vw, 44px); margin:0}
+    .subtitle{color:var(--muted)}
+
+    /* MODELS */
+    .cards{
+      display:grid; grid-template-columns: repeat(3, 1fr); gap:18px;
+    }
+    .card{
+      background:var(--card); border-radius:16px; border:var(--border); overflow:hidden; position:relative;
+      transition: transform .2s ease, box-shadow .2s ease;
+      box-shadow:var(--shadow);
+      transform-style:preserve-3d; perspective:800px;
+    }
+    .card:hover{transform: translateY(-4px)}
+    .card img{width:100%; height:200px; object-fit:cover; display:block}
+    .card .body{padding:16px}
+    .pill{display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px; background:linear-gradient(135deg, var(--primary), var(--primary-2)); color:#0b0d10; font-weight:700}
+    .meta{display:flex; gap:10px; color:var(--muted); font-size:13px; margin-top:10px}
+    .meta span{display:flex; gap:6px; align-items:center; padding:6px 8px; border-radius:10px; background:var(--surface); border:var(--border)}
+    .price{font-weight:800; font-size:22px; margin-left:auto}
+    .card .cta-row{display:flex; gap:10px; margin-top:14px}
+
+    /* SPECS TABLE */
+    .specs{
+      width:100%; border-collapse:collapse; overflow:hidden; border-radius:14px; border:var(--border);
+      background:var(--surface)
+    }
+    .specs th, .specs td{padding:14px 16px; text-align:left; border-bottom:var(--border)}
+    .specs th{font-weight:800; font-family:Orbitron, sans-serif}
+    .specs tr:hover td{background:rgba(255,255,255,.04)}
+    .specs .tag{padding:6px 8px; border-radius:8px; background:rgba(91,228,155,.15); color:var(--primary); font-weight:700; font-size:12px}
+    .compare-note{color:var(--muted); margin-top:10px}
+
+    /* GALLERY */
+    .gallery{
+      display:grid; grid-template-columns:repeat(6,1fr); gap:10px;
+    }
+    .gallery img{
+      width:100%; height:160px; object-fit:cover; border-radius:12px; cursor:pointer; border:var(--border)
+    }
+    .gallery img:nth-child(1){grid-column:span 3; height:340px}
+    .gallery img:nth-child(2){grid-column:span 3; height:340px}
+    .gallery img:nth-child(5){grid-column:span 2; height:240px}
+    .lightbox{
+      position:fixed; inset:0; background:rgba(0,0,0,.8); display:none; place-items:center; z-index:1000;
+    }
+    .lightbox.active{display:grid}
+    .lightbox img{max-width:90vw; max-height:85vh; border-radius:14px; border:1px solid rgba(255,255,255,.2); box-shadow:0 30px 80px rgba(0,0,0,.6)}
+    .lightbox .close{position:absolute; top:20px; right:20px; background:#fff; border:none; border-radius:10px; padding:8px 10px; cursor:pointer}
+
+    /* TESTIMONIALS */
+    .slider{
+      position:relative; overflow:hidden; border-radius:16px; border:var(--border); background:var(--surface)
+    }
+    .slides{display:flex; transition: transform .5s ease}
+    .slide{
+      min-width:100%; padding:26px; display:grid; grid-template-columns: 80px 1fr; gap:14px; align-items:center;
+    }
+    .avatar{width:70px; height:70px; border-radius:50%; object-fit:cover; border:3px solid rgba(255,255,255,.25)}
+    .quote{font-size:18px}
+    .slider .dots{position:absolute; bottom:12px; left:0; right:0; display:flex; gap:8px; justify-content:center}
+    .dot{width:8px; height:8px; border-radius:999px; background:rgba(255,255,255,.3); border:none}
+    .dot.active{background:linear-gradient(135deg, var(--primary), var(--primary-2))}
+    .slider .arrows{position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; padding:0 6px}
+    .arrow{background:rgba(255,255,255,.85); border:none; width:34px; height:34px; border-radius:10px; cursor:pointer}
+
+    /* CONTACT */
+    form{
+      display:grid; grid-template-columns:repeat(2,1fr); gap:14px; background:var(--surface); padding:18px; border-radius:16px; border:var(--border)
+    }
+    form input, form select, form textarea{
+      width:100%; padding:12px 12px; border-radius:12px; border:var(--border); background:transparent; color:var(--text);
+      outline:none; font-size:15px;
+    }
+    form textarea{grid-column:1/-1; min-height:120px; resize:vertical}
+    form .form-row{display:flex; gap:10px}
+    form .submit-row{grid-column:1/-1; display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+    .helper{color:var(--muted); font-size:13px}
+    .toast{
+      position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:#0b0d10; padding:12px 16px; border-radius:12px; display:none; box-shadow:0 12px 30px rgba(0,0,0,.35); font-weight:800; z-index:1001;
+    }
+    .toast.show{display:block; animation: pop .6s ease}
+    @keyframes pop{0%{transform:translate(-50%,20px) scale(.95); opacity:0} 100%{transform:translate(-50%,0) scale(1); opacity:1}}
+
+    /* FOOTER */
+    footer{padding:50px 20px 70px; border-top:var(--border); margin-top:60px; background:linear-gradient(180deg, transparent, rgba(255,255,255,.03))}
+    .foot{max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1.1fr .9fr; gap:20px}
+    .socials{display:flex; gap:10px}
+    .socials a{padding:10px 12px; border-radius:10px; background:var(--surface); border:var(--border)}
+    .mini{color:var(--muted); font-size:13px}
+
+    /* UTIL */
+    .hidden{display:none!important}
+    .reveal{opacity:0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease}
+    .reveal.on{opacity:1; transform:none}
+
+    /* RESPONSIVE */
+    @media (max-width: 980px){
+      .hero{grid-template-columns:1fr; padding-top:30px}
+      .stat-row{grid-template-columns:repeat(3,1fr)}
+      .cards{grid-template-columns:1fr 1fr}
+      .foot{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .nav-inner{padding:10px 14px}
+      .nav-links{display:none}
+      .cards{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .gallery img:nth-child(1), .gallery img:nth-child(2), .gallery img:nth-child(5){grid-column:span 2; height:220px}
+      form{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-badge">V</div>
+        <div>VOLTERRA <span style="opacity:.6;font-weight:600">Motors</span></div>
+      </div>
+      <div class="nav-links">
+        <a href="#models">Models</a>
+        <a href="#specs">Specs</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#contact">Contact</a>
+        <button id="themeBtn" class="theme-toggle" aria-label="Toggle theme">🌙 <span>Theme</span></button>
+        <a href="#contact" class="btn">Reserve</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <div class="kicker">⚡ 100% Electric • Zero Compromise</div>
+      <h1>Electric, Evolved: <br />Meet the VOLTERRA Line-Up</h1>
+      <p>Precision engineering meets minimalist design. Up to <b>620 km</b> range, <b>2.9s</b> 0–100, ultra-fast 350 kW charging, and software that gets better over time.</p>
+      <div class="actions">
+        <a class="btn" href="#models">Explore Models</a>
+        <a class="btn secondary" href="#specs">Compare Specs</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>620 km</b><span>Max Range (WLTP)</span></div>
+        <div class="stat"><b>2.9 s</b><span>0–100 km/h</span></div>
+        <div class="stat"><b>15 min</b><span>10–80% Fast Charge</span></div>
+      </div>
+    </div>
+    <div class="hero-img reveal">
+      <img class="car" alt="Volterra concept vehicle on a neon road" src="https://images.unsplash.com/photo-1549921296-3ecf9f1fdb28?q=80&w=1600&auto=format&fit=crop" />
+      <div class="chips">
+        <div class="chip">Over-the-air updates</div>
+        <div class="chip">L3 Driver Assist</div>
+        <div class="chip">Carbon-lite chassis</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="models">
+    <div class="section-title">
+      <div>
+        <h2>Models</h2>
+        <div class="subtitle">Three shapes. One philosophy: effortless performance.</div>
+      </div>
+      <a href="#contact" class="btn">Reserve Now</a>
+    </div>
+    <div class="cards">
+      <!-- Model 1 -->
+      <article class="card reveal" data-tilt>
+        <img alt="Volterra S sedan in matte silver" src="https://images.unsplash.com/photo-1517940310602-1553f61a9f8f?q=80&w=1600&auto=format&fit=crop">
+        <div class="body">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="pill">Volterra S</span>
+            <span class="price">$49,900</span>
+          </div>
+          <div class="meta">
+            <span>🔋 85 kWh</span>
+            <span>🚀 0–100: 4.2s</span>
+            <span>📏 510 km</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="#contact">Reserve</a>
+            <a class="btn secondary" href="#specs">Compare</a>
+          </div>
+        </div>
+      </article>
+      <!-- Model 2 -->
+      <article class="card reveal" data-tilt>
+        <img alt="Volterra R performance coupe in midnight blue" src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1600&auto=format&fit=crop">
+        <div class="body">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="pill">Volterra R</span>
+            <span class="price">$69,900</span>
+          </div>
+          <div class="meta">
+            <span>🔋 95 kWh</span>
+            <span>⚡ Dual-Motor</span>
+            <span>📏 560 km</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="#contact">Reserve</a>
+            <a class="btn secondary" href="#specs">Compare</a>
+          </div>
+        </div>
+      </article>
+      <!-- Model 3 -->
+      <article class="card reveal" data-tilt>
+        <img alt="Volterra X SUV in alpine white" src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?q=80&w=1600&auto=format&fit=crop">
+        <div class="body">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span class="pill">Volterra X</span>
+            <span class="price">$79,900</span>
+          </div>
+          <div class="meta">
+            <span>🔋 110 kWh</span>
+            <span>🛡️ AWD</span>
+            <span>📏 620 km</span>
+          </div>
+          <div class="cta-row">
+            <a class="btn" href="#contact">Reserve</a>
+            <a class="btn secondary" href="#specs">Compare</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="specs">
+    <div class="section-title">
+      <div>
+        <h2>Compare Specs</h2>
+        <div class="subtitle">Numbers that matter in the real world.</div>
+      </div>
+      <span class="tag">All trims include heat-pump & OTA</span>
+    </div>
+    <div class="reveal">
+      <table class="specs">
+        <thead>
+          <tr>
+            <th>Spec</th>
+            <th>Volterra S</th>
+            <th>Volterra R</th>
+            <th>Volterra X</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Drivetrain</td>
+            <td>RWD</td>
+            <td>Dual-Motor AWD</td>
+            <td>Tri-Motor AWD</td>
+          </tr>
+          <tr>
+            <td>Battery</td>
+            <td>85 kWh NCM</td>
+            <td>95 kWh NCM</td>
+            <td>110 kWh NCM</td>
+          </tr>
+          <tr>
+            <td>0–100 km/h</td>
+            <td>4.2 s</td>
+            <td>3.4 s</td>
+            <td>2.9 s</td>
+          </tr>
+          <tr>
+            <td>Range (WLTP)</td>
+            <td>510 km</td>
+            <td>560 km</td>
+            <td>620 km</td>
+          </tr>
+          <tr>
+            <td>Charging</td>
+            <td>250 kW DC • 11 kW AC</td>
+            <td>300 kW DC • 11 kW AC</td>
+            <td>350 kW DC • 22 kW AC</td>
+          </tr>
+          <tr>
+            <td>Tow Rating</td>
+            <td>1,200 kg</td>
+            <td>1,800 kg</td>
+            <td>2,500 kg</td>
+          </tr>
+          <tr>
+            <td>ADAS</td>
+            <td>L2+ Highway Pilot</td>
+            <td>L2+ Pilot + Auto Lane Change</td>
+            <td>L3 Urban & Highway Pilot</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="compare-note">Real-world range varies with temperature, terrain and driving style.</div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="section-title">
+      <div>
+        <h2>Gallery</h2>
+        <div class="subtitle">Form follows function—then breaks the mold.</div>
+      </div>
+      <a class="btn secondary" href="#contact">Test Drive</a>
+    </div>
+    <div class="gallery reveal">
+      <img src="https://images.unsplash.com/photo-1518552781807-0879b746f3d7?q=80&w=1600&auto=format&fit=crop" alt="Side profile in studio light" />
+      <img src="https://images.unsplash.com/photo-1542367597-8849ebf6e672?q=80&w=1600&auto=format&fit=crop" alt="EV charging close up" />
+      <img src="https://images.unsplash.com/photo-1549923746-3a6bb497038d?q=80&w=1600&auto=format&fit=crop" alt="SUV in mountain pass" />
+      <img src="https://images.unsplash.com/photo-1523986371872-9d3ba2e2b1a9?q=80&w=1600&auto=format&fit=crop" alt="Minimalist interior" />
+      <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?q=80&w=1600&auto=format&fit=crop" alt="Aerodynamic detail" />
+      <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?q=80&w=1600&auto=format&fit=crop" alt="Performance coupe on track" />
+    </div>
+    <div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+      <img alt="Large view"/>
+      <button class="close" aria-label="Close gallery">✕</button>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="section-title">
+      <div>
+        <h2>Owner Reviews</h2>
+        <div class="subtitle">Drivers, not influencers. Real words.</div>
+      </div>
+    </div>
+    <div class="slider reveal" aria-roledescription="carousel">
+      <div class="slides" id="slides">
+        <div class="slide">
+          <img class="avatar" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=400&auto=format&fit=crop" alt="Owner A">
+          <div>
+            <div class="quote">“The quiet punch is addictive. 5 months in and it still feels brand new after every OTA.”</div>
+            <div class="mini">— Maya R., Volterra R Performance</div>
+          </div>
+        </div>
+        <div class="slide">
+          <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop" alt="Owner B">
+          <div>
+            <div class="quote">“Road-tripped 1,800 km with no stress. Charging planner was spot-on.”</div>
+            <div class="mini">— Kenji T., Volterra X</div>
+          </div>
+        </div>
+        <div class="slide">
+          <img class="avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=400&auto=format&fit=crop" alt="Owner C">
+          <div>
+            <div class="quote">“Feels like a phone that happens to be a car. UI is simple, fast, logical.”</div>
+            <div class="mini">— Alba S., Volterra S</div>
+          </div>
+        </div>
+      </div>
+      <div class="arrows">
+        <button class="arrow" id="prev" aria-label="Previous">‹</button>
+        <button class="arrow" id="next" aria-label="Next">›</button>
+      </div>
+      <div class="dots" id="dots" aria-label="Slide indicators"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <div>
+        <h2>Reserve / Test Drive</h2>
+        <div class="subtitle">Tell us what you want—we’ll confirm in minutes.</div>
+      </div>
+      <span class="tag">No deposit today</span>
+    </div>
+    <form id="form" novalidate>
+      <div>
+        <label class="mini" for="name">Full Name</label>
+        <input id="name" name="name" placeholder="Alex Rivera" required />
+      </div>
+      <div>
+        <label class="mini" for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required />
+      </div>
+      <div>
+        <label class="mini" for="phone">Phone</label>
+        <input id="phone" name="phone" type="tel" placeholder="+1 555 0100" required />
+      </div>
+      <div>
+        <label class="mini" for="model">Preferred Model</label>
+        <select id="model" name="model" required>
+          <option value="">Choose…</option>
+          <option>Volterra S</option>
+          <option>Volterra R</option>
+          <option>Volterra X</option>
+        </select>
+      </div>
+      <div>
+        <label class="mini" for="city">City</label>
+        <input id="city" name="city" placeholder="Your city" />
+      </div>
+      <div>
+        <label class="mini" for="date">When</label>
+        <input id="date" name="date" type="date" />
+      </div>
+      <div style="grid-column:1/-1">
+        <label class="mini" for="msg">Notes</label>
+        <textarea id="msg" name="msg" placeholder="Any questions, trim, color, etc."></textarea>
+      </div>
+      <div class="submit-row">
+        <div class="helper">By submitting you agree to be contacted by Volterra Motors.</div>
+        <div style="display:flex; gap:10px">
+          <button type="button" class="btn secondary" id="demoFill">Demo Fill</button>
+          <button class="btn">Send Request</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <div class="logo" style="margin-bottom:10px">
+          <div class="logo-badge">V</div>
+          <div>VOLTERRA <span style="opacity:.6;font-weight:600">Motors</span></div>
+        </div>
+        <div class="mini">© <span id="year"></span> Volterra Motors. All rights reserved.</div>
+      </div>
+      <div>
+        <div class="socials">
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Request received! We’ll email you shortly. 🎉</div>
+
+  <script>
+    // Theme toggle with persistent preference
+    const root = document.documentElement;
+    const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) document.body.classList.toggle('light', savedTheme === 'light');
+    else if (prefersLight) document.body.classList.add('light');
+
+    document.getElementById('themeBtn').addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+    });
+
+    // Intersection reveal animations
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Subtle 3D tilt on cards (no lib)
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      const damp = 18;
+      let raf;
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width;
+        const py = (e.clientY - r.top) / r.height;
+        const rx = (py - .5) * damp;
+        const ry = (px - .5) * -damp;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          card.style.transform = `translateY(-4px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Gallery Lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = lb.querySelector('img');
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src.replace('w=1600', 'w=2000');
+        lb.classList.add('active');
+      });
+    });
+    lb.querySelector('.close').addEventListener('click', () => lb.classList.remove('active'));
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('active'); });
+    document.addEventListener('keydown', (e)=> { if (e.key === 'Escape') lb.classList.remove('active'); });
+
+    // Testimonials slider
+    const slides = document.getElementById('slides');
+    const dotsWrap = document.getElementById('dots');
+    const total = slides.children.length;
+    let index = 0;
+    const makeDots = () => {
+      for (let i=0; i<total; i++){
+        const d = document.createElement('button');
+        d.className = 'dot' + (i===0 ? ' active':'');
+        d.setAttribute('aria-label', 'Go to slide ' + (i+1));
+        d.addEventListener('click', ()=>go(i));
+        dotsWrap.appendChild(d);
+      }
+    };
+    makeDots();
+    const syncDots = () => {
+      [...dotsWrap.children].forEach((d,i)=> d.classList.toggle('active', i===index));
+    }
+    const go = (i) => {
+      index = (i + total) % total;
+      slides.style.transform = `translateX(-${index*100}%)`;
+      syncDots();
+    };
+    document.getElementById('prev').addEventListener('click', ()=>go(index-1));
+    document.getElementById('next').addEventListener('click', ()=>go(index+1));
+    let auto = setInterval(()=>go(index+1), 5000);
+    ['mouseenter','focusin'].forEach(ev => slides.addEventListener(ev, ()=> clearInterval(auto)));
+    ['mouseleave','focusout'].forEach(ev => slides.addEventListener(ev, ()=> auto = setInterval(()=>go(index+1), 5000)));
+
+    // Contact form validation + demo fill + toast (no backend)
+    const form = document.getElementById('form');
+    const toast = document.getElementById('toast');
+    document.getElementById('demoFill').addEventListener('click', () => {
+      const now = new Date();
+      const inFive = new Date(now.getTime() + 5*24*60*60*1000).toISOString().slice(0,10);
+      form.name.value = 'Jordan Miles';
+      form.email.value = 'jordan@example.com';
+      form.phone.value = '+1 555 0111';
+      form.model.value = 'Volterra R';
+      form.city.value = 'Lisbon';
+      form.date.value = inFive;
+      form.msg.value = 'Evening test drive preferred. Matte blue if available.';
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      // simple validity checks
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value);
+      const phoneOk = form.phone.value.trim().length >= 7;
+      const nameOk = form.name.value.trim().length >= 2;
+      const modelOk = !!form.model.value;
+      const errors = [];
+      if (!nameOk) errors.push('name');
+      if (!emailOk) errors.push('email');
+      if (!phoneOk) errors.push('phone');
+      if (!modelOk) errors.push('model');
+
+      // mark fields
+      ['name','email','phone','model'].forEach(id=>{
+        form[id].style.borderColor = '#ffffff22';
+      });
+      errors.forEach(id=>{
+        form[id].style.borderColor = '#ff5f5f';
+      });
+
+      if (errors.length) {
+        toast.textContent = 'Please check: ' + errors.join(', ') + ' ❗';
+        toast.classList.add('show');
+        setTimeout(()=>toast.classList.remove('show'), 2200);
+        return;
+      }
+      // Fake submit + clear
+      toast.textContent = 'Request received! We’ll email you shortly. 🎉';
+      toast.classList.add('show');
+      setTimeout(()=>toast.classList.remove('show'), 2200);
+      form.reset();
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll offset fix for sticky nav (focus preservation)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (!el) return;
+        e.preventDefault();
+        const y = el.getBoundingClientRect().top + window.scrollY - 60;
+        window.scrollTo({ top: y, behavior:'smooth' });
+        history.pushState(null, '', '#'+id);
+      });
+    });
+  </script>
+</body>
+</html>
